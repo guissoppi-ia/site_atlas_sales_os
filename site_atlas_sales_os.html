@@ -390,6 +390,53 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .phone-frame{margin:0 auto}
   .context-card{width:min(100%,292px)}
 }
+
+/* Apresentação da plataforma — restrita à nova seção. */
+.platform-section{background:linear-gradient(180deg,#fff,var(--blue-faint));border-top:1px solid #eaf0ff}
+.platform-heading{text-align:center;max-width:880px;margin:0 auto 38px}
+.platform-heading h2{max-width:800px;margin:0 auto 14px}
+.platform-heading .intro{max-width:770px;margin:0 auto;color:#5f6670}
+.platform-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:6px;border:1px solid var(--line);border-radius:15px;background:#fff;margin:0 0 22px}
+.platform-tab{min-width:0;border:1px solid transparent;border-radius:10px;background:transparent;color:#444b56;cursor:pointer;font-size:15px;font-weight:750;padding:14px 8px;transition:background .18s,color .18s}
+.platform-tab:hover{background:var(--blue-soft);color:var(--blue)}
+.platform-tab[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.18)}
+.platform-panel{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);align-items:center;gap:30px;min-width:0;border:1px solid #e4e9f3;background:#fff;border-radius:22px;padding:20px;box-shadow:0 16px 44px rgba(17,24,39,.07)}
+.platform-panel[hidden]{display:none}
+.platform-figure{min-width:0;margin:0}
+.platform-image-button{display:block;width:100%;padding:0;overflow:hidden;background:#f5f7fa;border:1px solid #dce2eb;border-radius:13px;cursor:zoom-in}
+.platform-image-button img{display:block;width:100%;height:auto}
+.platform-figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:9px 2px 0;font-size:11px;color:#6b7280;line-height:1.45}
+.platform-expand,.platform-close{padding:8px 10px;border:1px solid #dce2eb;border-radius:8px;background:#fff;color:var(--blue-700);font-size:12px;font-weight:750;cursor:pointer}
+.platform-copy{min-width:0}
+.platform-copy .eyebrow{font-size:11px;margin-bottom:8px}
+.platform-copy h3{font-size:clamp(23px,2.35vw,31px);letter-spacing:-.037em;line-height:1.13;margin:0 0 12px;font-weight:850}
+.platform-copy p{font-size:15px;color:#5f6670;line-height:1.65;margin:0 0 16px}
+.platform-checks{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;color:#343434;font-size:14px}
+.platform-checks li{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.platform-checks li::before{content:"✓";color:var(--blue);font-weight:900;flex:none}
+.platform-dialog{width:min(96vw,1500px);max-width:none;max-height:94vh;margin:auto;padding:0;border:1px solid var(--line);border-radius:14px;overflow:auto;background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.platform-dialog::backdrop{background:rgba(8,16,28,.85)}
+.platform-dialog-head,.platform-dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.platform-dialog-head{border-bottom:1px solid var(--line)}
+.platform-dialog-image{background:#f5f7fa}
+.platform-dialog-image img{width:100%;height:auto;object-fit:contain}
+.platform-dialog-foot{border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.platform-original{color:var(--blue-700);font-weight:750;text-decoration:underline}
+.platform-note{font-size:14px;color:var(--muted)}
+@media(max-width:880px){
+  .platform-panel{grid-template-columns:minmax(0,1fr);gap:24px;padding:16px}
+  .platform-copy{padding:0 4px 4px}
+  .platform-heading{margin-bottom:24px}
+}
+@media(max-width:540px){
+  .platform-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .platform-panel{padding:12px;gap:18px;border-radius:16px}
+  .platform-tab{padding:12px 6px;font-size:14px}
+  .platform-copy .btn{width:100%}
+  .platform-dialog{width:96vw}
+}
+@media(min-width:981px) and (max-width:1200px){.nav-links{gap:14px}.nav{gap:14px}.nav-actions{gap:12px}}
+
 </style>
 </head>
 <body>
@@ -403,6 +450,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <nav class="nav-links" aria-label="Navegação">
       <a href="#como-funciona">Como funciona</a>
       <a href="#recursos">Recursos</a>
+      <a href="#plataforma">Plataforma</a>
       <a href="#integracoes">Integrações</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -417,6 +465,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="mobile-menu" id="mobileMenu">
     <a href="#como-funciona">Como funciona</a>
     <a href="#recursos">Recursos</a>
+    <a href="#plataforma">Plataforma</a>
     <a href="#integracoes">Integrações</a>
     <a href="#faq">FAQ</a>
     <a href="#demonstracao">Agendar demonstração</a>
@@ -561,6 +610,90 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </section>
 
+<section class="section platform-section" id="plataforma" aria-labelledby="platform-heading">
+  <div class="container">
+    <div class="platform-heading">
+      <div class="eyebrow">Conheça a plataforma</div>
+      <h2 id="platform-heading">Muito além do atendimento pelo WhatsApp.</h2>
+      <p class="intro">Uma operação comercial conectada, com gestão de atendimentos, acompanhamento de indicadores, CRM e automações inteligentes. Tudo trabalhando em conjunto para ampliar a capacidade comercial da sua empresa.</p>
+    </div>
+    <div class="platform-tabs" role="tablist" aria-label="Recursos da plataforma">
+      <button type="button" class="platform-tab" id="tab-atendimento" role="tab" aria-controls="panel-atendimento" aria-selected="true" tabindex="0">Atendimento</button>
+      <button type="button" class="platform-tab" id="tab-dashboard" role="tab" aria-controls="panel-dashboard" aria-selected="false" tabindex="-1">Dashboard</button>
+      <button type="button" class="platform-tab" id="tab-crm" role="tab" aria-controls="panel-crm" aria-selected="false" tabindex="-1">CRM</button>
+      <button type="button" class="platform-tab" id="tab-automacao" role="tab" aria-controls="panel-automacao" aria-selected="false" tabindex="-1">Automação</button>
+    </div>
+    <div class="platform-panels">
+      <article class="platform-panel" id="panel-atendimento" role="tabpanel" aria-labelledby="tab-atendimento" tabindex="0">
+        <figure class="platform-figure">
+          <button type="button" class="platform-image-button" aria-label="Ampliar captura de Atendimento">
+            <img src="/atlas-plataforma-atendimento.webp" width="1919" height="943" alt="Central de atendimento com lista de conversas, histórico de mensagens, filtros e opção de assumir o atendimento." loading="lazy" decoding="async">
+          </button>
+          <figcaption><span>Captura real · Ambiente demonstrativo · Dados pessoais anonimizados</span><button type="button" class="platform-expand">Ampliar imagem <span aria-hidden="true">↗</span></button></figcaption>
+        </figure>
+        <div class="platform-copy">
+          <div class="eyebrow">Gestão de atendimentos</div>
+          <h3>Todas as conversas. Uma única operação.</h3>
+          <p>Acompanhe os atendimentos comerciais em andamento, consulte o histórico de cada cliente e permita que sua equipe assuma as conversas sempre que necessário.</p>
+          <ul class="platform-checks"><li>Monitoramento das conversas</li><li>Histórico centralizado</li><li>Filtros e etapas de atendimento</li><li>Intervenção humana</li></ul>
+          <a class="btn btn-blue" href="#demonstracao">Agendar demonstração</a>
+        </div>
+      </article>
+      <article class="platform-panel" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0" hidden>
+        <figure class="platform-figure">
+          <button type="button" class="platform-image-button" aria-label="Ampliar captura de Dashboard">
+            <img src="/atlas-plataforma-dashboard.webp" width="1919" height="949" alt="Dashboard com conversas abertas, leads, transferências e gráficos de mensagens por dia e leads por estágio." loading="lazy" decoding="async">
+          </button>
+          <figcaption><span>Captura real · Ambiente demonstrativo · Dados pessoais anonimizados</span><button type="button" class="platform-expand">Ampliar imagem <span aria-hidden="true">↗</span></button></figcaption>
+        </figure>
+        <div class="platform-copy">
+          <div class="eyebrow">Acompanhamento gerencial</div>
+          <h3>Visibilidade sobre sua operação comercial.</h3>
+          <p>Acompanhe indicadores de atendimento e a evolução das oportunidades comerciais. Tenha uma visão consolidada da atividade da plataforma para orientar as decisões da sua equipe.</p>
+          <ul class="platform-checks"><li>Indicadores de atendimento</li><li>Volume de mensagens</li><li>Distribuição de leads por estágio</li><li>Atividades recentes</li></ul>
+          <a class="btn btn-blue" href="#demonstracao">Agendar demonstração</a>
+        </div>
+      </article>
+      <article class="platform-panel" id="panel-crm" role="tabpanel" aria-labelledby="tab-crm" tabindex="0" hidden>
+        <figure class="platform-figure">
+          <button type="button" class="platform-image-button" aria-label="Ampliar captura de CRM">
+            <img src="/atlas-plataforma-crm.webp" width="1919" height="944" alt="CRM de leads com colunas de recebimento de pedido, montagem de carrinho, estoque e negociação, confirmação e registro." loading="lazy" decoding="async">
+          </button>
+          <figcaption><span>Captura real · Ambiente demonstrativo · Dados pessoais anonimizados</span><button type="button" class="platform-expand">Ampliar imagem <span aria-hidden="true">↗</span></button></figcaption>
+        </figure>
+        <div class="platform-copy">
+          <div class="eyebrow">Gestão comercial</div>
+          <h3>Cada oportunidade no estágio certo.</h3>
+          <p>Organize as oportunidades comerciais em um funil visual, acompanhando a evolução de cada negociação, desde a solicitação inicial até a confirmação do pedido.</p>
+          <ul class="platform-checks"><li>Funil comercial visual</li><li>Organização por etapas</li><li>Acompanhamento das oportunidades</li><li>Gestão de negociações</li></ul>
+          <a class="btn btn-blue" href="#demonstracao">Agendar demonstração</a>
+        </div>
+      </article>
+      <article class="platform-panel" id="panel-automacao" role="tabpanel" aria-labelledby="tab-automacao" tabindex="0" hidden>
+        <figure class="platform-figure">
+          <button type="button" class="platform-image-button" aria-label="Ampliar captura de Automação">
+            <img src="/atlas-plataforma-automacao.webp" width="1919" height="942" alt="Editor visual de fluxos com estágios, subagentes de coleta de dados, chamadas de API e encaminhamento humano." loading="lazy" decoding="async">
+          </button>
+          <figcaption><span>Captura real · Ambiente demonstrativo · Dados pessoais anonimizados</span><button type="button" class="platform-expand">Ampliar imagem <span aria-hidden="true">↗</span></button></figcaption>
+        </figure>
+        <div class="platform-copy">
+          <div class="eyebrow">Inteligência comercial</div>
+          <h3>A inteligência se adapta à sua operação.</h3>
+          <p>Configure fluxos de atendimento alinhados aos processos comerciais da empresa, conectando instruções, coleta de informações, consultas e ações conforme as regras definidas.</p>
+          <ul class="platform-checks"><li>Fluxos de atendimento configuráveis</li><li>Coleta estruturada de informações</li><li>Chamadas de API</li><li>Encaminhamento para a equipe</li></ul>
+          <a class="btn btn-blue" href="#demonstracao">Agendar demonstração</a>
+        </div>
+      </article>
+    </div>
+    <noscript><p class="platform-note">Ative o JavaScript para explorar as quatro capturas interativas.</p></noscript>
+    <dialog class="platform-dialog" id="platform-dialog" aria-labelledby="platform-dialog-title">
+      <div class="platform-dialog-head"><strong id="platform-dialog-title">Captura da plataforma</strong><button type="button" class="platform-close" aria-label="Fechar imagem">Fechar <span aria-hidden="true">×</span></button></div>
+      <div class="platform-dialog-image"><img alt=""></div>
+      <div class="platform-dialog-foot"><span>Captura real de ambiente demonstrativo, com dados pessoais anonimizados.</span><a class="platform-original" target="_blank" rel="noopener">Abrir em tamanho original ↗</a></div>
+    </dialog>
+  </div>
+</section>
+
 <section class="section section-black">
   <div class="container">
     <div class="eyebrow">Atlas + equipe comercial</div>
@@ -645,6 +778,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <details><summary>Um vendedor pode assumir a conversa?</summary><p>Sim. A equipe acompanha o contexto e pode assumir sempre que houver negociação, exceção, relacionamento ou outra situação que exija atuação humana.</p></details>
       <details><summary>Para quais empresas o Atlas foi pensado?</summary><p>O foco são indústrias e distribuidoras que recebem volume relevante de consultas e pedidos pelo WhatsApp e querem aumentar a capacidade comercial da equipe.</p></details>
       <details><summary>O Atlas substitui o sistema de gestão da empresa?</summary><p>Não. O Atlas trabalha junto com a operação existente para facilitar a jornada de vendas e reduzir tarefas manuais ao longo do atendimento.</p></details>
+      <details><summary>O Atlas oferece uma plataforma de gestão comercial?</summary><p>Sim. A solução contempla recursos de acompanhamento de atendimentos, organização de oportunidades comerciais, indicadores e automações integradas ao processo de vendas.</p></details>
+      <details><summary>Minha equipe pode acompanhar os atendimentos realizados pela inteligência artificial?</summary><p>Sim. A equipe pode acompanhar as conversas, consultar o histórico e assumir atendimentos que necessitem de intervenção humana.</p></details>
+      <details><summary>O Atlas possui CRM?</summary><p>A plataforma disponibiliza um CRM visual para organizar oportunidades e acompanhar sua evolução nas diferentes etapas do processo comercial.</p></details>
+      <details><summary>Os fluxos de atendimento podem ser personalizados?</summary><p>Sim. Os fluxos são configurados de acordo com os processos, as regras comerciais e os recursos de integração disponíveis na empresa.</p></details>
       <details><summary>Como funciona uma demonstração?</summary><p>Primeiro entendemos como sua empresa vende hoje. Depois apresentamos o Atlas dentro de um cenário próximo da rotina comercial e dos principais gargalos identificados.</p></details>
     </div>
   </div>
@@ -703,6 +840,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <h4>Produto</h4>
         <a href="#como-funciona">Como funciona</a>
         <a href="#recursos">Recursos</a>
+        <a href="#plataforma">Plataforma</a>
         <a href="#integracoes">Integrações</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -741,6 +879,48 @@ document.getElementById('demoForm')?.addEventListener('submit',function(e){
   document.getElementById('success').style.display='block';
   window.open(url,'_blank','noopener,noreferrer');
 });
+
+/* Navegação e ampliação acessíveis; sem reprodução automática. */
+(()=>{
+ const platform=document.getElementById('plataforma');
+ if(!platform)return;
+ const tabs=Array.from(platform.querySelectorAll('[role="tab"]'));
+ const panels=Array.from(platform.querySelectorAll('[role="tabpanel"]'));
+ const activate=(index,focus=false)=>{
+   tabs.forEach((tab,i)=>{
+     tab.setAttribute('aria-selected',String(i===index));
+     tab.tabIndex=i===index?0:-1;
+     panels[i].hidden=i!==index;
+   });
+   if(focus)tabs[index].focus();
+ };
+ tabs.forEach((tab,i)=>{
+   tab.addEventListener('click',()=>activate(i));
+   tab.addEventListener('keydown',event=>{
+     const keys={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+     if(Object.prototype.hasOwnProperty.call(keys,event.key)){event.preventDefault();activate(keys[event.key],true);}
+   });
+ });
+ const dialog=platform.querySelector('dialog');
+ const enlarged=dialog.querySelector('img');
+ const original=dialog.querySelector('.platform-original');
+ let trigger=null;
+ const openImage=(panel,button)=>{
+   const img=panel.querySelector('.platform-image-button img');
+   trigger=button;
+   enlarged.src=img.currentSrc||img.src;
+   enlarged.alt=img.alt;
+   original.href=img.currentSrc||img.src;
+   dialog.querySelector('#platform-dialog-title').textContent=panel.querySelector('h3').textContent;
+   if(typeof dialog.showModal==='function')dialog.showModal();
+   else window.open(original.href,'_blank','noopener,noreferrer');
+ };
+ panels.forEach(panel=>panel.querySelectorAll('.platform-image-button,.platform-expand').forEach(button=>button.addEventListener('click',()=>openImage(panel,button))));
+ dialog.querySelector('.platform-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ dialog.addEventListener('close',()=>{enlarged.removeAttribute('src');trigger?.focus();});
+})();
+
 </script>
 </body>
 </html>
